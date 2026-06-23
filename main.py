@@ -9,7 +9,7 @@ load_dotenv()
 
 app = FastAPI(title="ToolVerse API", version="1.0.0")
 
-origins_str = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000")
+origins_str = os.getenv("ALLOWED_ORIGINS", "https://tools.nexgenweblab.com,https://tools-chi-pied.vercel.app,http://localhost:5173,http://localhost:3000")
 allow_origins = [o.strip() for o in origins_str.split(",") if o.strip()]
 
 app.add_middleware(
@@ -31,6 +31,11 @@ def startup():
     init_db()
 
 
-@app.get("/api/health")
+@app.get("/")
+def root():
+    return {"message": "ToolVerse API is running", "status": "ok"}
+
+
+@app.get("/health")
 def health():
     return {"status": "ok"}
